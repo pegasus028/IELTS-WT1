@@ -1,0 +1,77 @@
+/* ===========================================================================
+   QUILLMOOR · THE OBSERVATORY — trend-words.css  (1 Dec 2026)
+   Trend Words (C1) room (trend-words.js). Theme tokens from theme.css;
+   .opt / .pill / .card / .score-ring are the app's own.
+   =========================================================================== */
+#view-trendwords .card{margin-bottom:14px;padding:16px 20px}
+.tw-pop .tw-card{padding:16px 20px}
+.wrap:has(.tw){max-width:1240px}
+.tw-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tw-tab{border:1px solid var(--rule);cursor:pointer;font:inherit;font-size:.9rem;padding:6px 12px;background:var(--surface)}
+.tw-tab.on{border-color:var(--accent)}
+.tw-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.tw-word{font-family:var(--f-display);font-size:2rem;line-height:1.1;margin:0}
+.tw-pos{font-style:italic;color:var(--ink-2)}
+.tw-num{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.tw-mean{font-size:1.06rem;margin:0 0 12px}
+.tw-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.tw-text .kicker{margin:10px 0 4px}
+.tw-text .kicker:first-child{margin-top:0}
+.tw-sig{margin:0;padding-left:20px}
+.tw-sig li{margin:2px 0;line-height:1.45}
+.tw-gram{margin:0;font-family:var(--f-mono);font-size:.92rem;padding:7px 10px;border-radius:var(--r-s);background:var(--surface-2);border-left:3px solid #3b5bdb}
+.tw-ex{margin:0;padding:8px 12px;border-left:3px solid var(--brass);background:var(--gold-soft);border-radius:var(--r-s);line-height:1.5}
+.tw-fig{margin:0;min-width:0;border:1px solid var(--rule);border-radius:var(--r-m);padding:10px;background:var(--surface)}
+.tw-fig figcaption{font-weight:600;margin-bottom:6px}
+.tw-fig figcaption .kicker{margin-right:4px}
+.tw-chart{min-width:0;overflow:hidden}
+.tw-ev{margin:8px 0 0;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+.tw-more{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft)}
+.tw-tw{overflow-x:auto}
+.tw-sa{border-collapse:collapse;width:100%;font-size:.94rem}
+.tw-sa th,.tw-sa td{padding:5px 8px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+.tw-sa thead th{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-3)}
+.tw-sa tbody th{font-weight:600;white-space:nowrap}
+.tw-sa tbody th small{display:block;font-weight:400;font-size:.78rem;color:var(--ink-3)}
+.tw-more .kicker{margin:0 0 5px}
+.tw-fam{display:flex;flex-wrap:wrap;gap:6px}
+.tw-chip{padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--surface-2);font-size:.9rem}
+.tw-trap{grid-column:1/-1;margin:4px 0 0;padding:8px 12px;border-radius:var(--r-m);background:var(--surface-2);line-height:1.5}
+.tw-trap .kicker{margin-right:6px}
+.tw-trap .no{color:var(--no)}
+.tw-trap .ok{color:var(--ok);font-weight:600}
+.tw-trap i{font-style:normal;color:var(--ink-3)}
+.tw-go{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0 20px}
+/* practice */
+.tw-q{max-width:760px}
+.tw-qtop{display:flex;gap:8px;margin-bottom:8px}
+.tw-stem{font-size:1.08rem;line-height:1.5;margin:4px 0 12px}
+.tw-fb{margin-top:12px;padding:10px 12px;border-radius:var(--r-m);line-height:1.5}
+.tw-fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.tw-fb.no{background:var(--no-soft);border-left:3px solid var(--no)}
+.tw-q .tw-go{margin:12px 0 0}
+.tw-res{text-align:center}
+.tw-miss{margin:0;padding-left:20px}
+.tw-miss li{margin-bottom:10px}
+.tw-miss p{margin:2px 0}
+/* podcast */
+.tw-pod audio{width:100%;margin:8px 0 10px}
+.tw-tr summary{cursor:pointer;font-weight:600;padding:6px 0}
+.tw-lines{max-height:420px;overflow:auto;padding-right:6px}
+.tw-lines p{margin:4px 0;line-height:1.5}
+.tw-ts{font-family:var(--f-mono);font-size:12px;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:1px 7px;cursor:pointer;margin-right:4px}
+.tw-ts:hover{border-color:var(--brass)}
+/* card pop-up from the practice */
+.tw-pop{position:fixed;inset:0;z-index:200;background:rgba(20,16,30,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.tw-pop-in{position:relative;width:100%;max-width:1080px}
+.tw-pop-x{position:absolute;right:10px;top:10px;z-index:2}
+.tw-pop .tw-card{margin:0}
+.tw-pop .tw-num{margin-right:40px}
+/* entry button on the Orrery landing */
+.tw-entry{padding:12px 16px;margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tw-entry p{margin:0;flex:1 1 280px}
+@media (max-width:860px){
+  #view-trendwords .card,.tw-pop .tw-card{padding:12px 12px}
+  .tw-grid,.tw-more{grid-template-columns:minmax(0,1fr)}
+  .tw-word{font-size:1.7rem}
+}

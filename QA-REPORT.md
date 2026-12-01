@@ -1,5 +1,13 @@
 # QA report — Quillmoor · The Observatory (IELTS-WT1)
 
+## 1 Dec 2026 · Trend Words (C1): 15 C1 trend words with live app charts, Signal → word practice, podcast (Claude Opus 5.5; branch `trend-c1-words`, not merged)
+
+- New room `trend-words.js` + `trend-words.css`, data `trend-words-content.js` (built from the Trend C1 vocab package: words.json, questions.json, Blooket set A + key, the T1-TV transcript), podcast `audio/t1-tv.mp3` (5:58, `preload="none"`).
+- Parts 1–3 (Size and speed · Turning points · Patterns, two lines, the future), 5 cards each: word, POS, CEFR, meaning, signals, grammar pattern, example, the word's own TREND prompt drawn live by `Charts.render`, evidence line, similar/opposite at B1/B2/C1, word family, trap ✗ → ✓. No pictures.
+- Signal → word: 20 MCQs (6 deck checks + 14 Blooket A fill-ins; keys moved to 5/5/5/5), instant feedback with the reason, "See the card" pop-up, score, missed-items list; +30 merits once at ≥ 60 % (`p.trendWords` = best, runs, merit), as the Orrery does.
+- Entry: nav tab "Trend Words" (on the map with the Orrery) and a "Trend Words (C1) →" card on the Orrery landing. `index.html`: `trend-words.css`, the two scripts after orrery.js, `orrery.js?v=20261201a`, `student.js?v=20261201a`.
+- Checks: new `tools/trend-words-test.js` (15 words 5/5/5, every chart_id a TREND prompt, syn/ant 3 levels, trap form, 15–20 items, keys spread, MP3 present) and `tools/trend-words-smoke.py` (15 charts drawn, feedback, score, merits once, card pop-up, podcast, 390 px no overflow, 0 console errors). Full test line green. No backend change.
+
 ## 27 Nov 2026 · The Orrery: the 13 TREND variables as a program, Band 6/7/8, four guidance levels (Claude Opus 5.5, reviewed by Fable 5.2)
 
 Asked by T.Chris (26 Nov 2026): imagine a computer program that populates the 13 variables of the Task 1 template for band targets 6–8 (inputs, where to look, processing and logic, the output text), refine it on examples at different bands, teach it through app exercises with Scriptorium-like guidance levels, and explain it in an animated decision-tree / signal deck. Method: `docs/ORRERY.md`.
