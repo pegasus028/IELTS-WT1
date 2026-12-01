@@ -304,8 +304,8 @@ window.TREND_WORDS = {
    "cefr": "C1",
    "meaning_b1": "to stop rising and stay at the same level",
    "signals": [
-    "after a clear rise, three or more points stay within about 5% of each other",
-    "the flat part comes after growth, not at the very start",
+    "after a clear rise (or fall), three or more points stay within about 5 points of each other",
+    "the flat part comes after a change, not at the very start",
     "Orrery class changes from up to flat"
    ],
    "grammar": "X plateaued at N; X reached a plateau (of N)",
@@ -318,7 +318,7 @@ window.TREND_WORDS = {
     "plateaued (past form)",
     "remain on a plateau"
    ],
-   "trap": "✗ plateaued up to 19 million → ✓ plateaued at 19 million",
+   "trap": "✗ plateaued up to 95% → ✓ plateaued at about 95%",
    "syn": [
     "stop rising",
     "level off",
@@ -376,7 +376,7 @@ window.TREND_WORDS = {
    "signals": [
     "the line changes direction three or more times (Orrery class: fluctuating)",
     "the up-and-down moves are easy to see: about 10%+ of the value",
-    "little overall change from first point to last compared with the swings"
+    "no steady direction: the line keeps changing direction"
    ],
    "grammar": "X fluctuated between N and N / around N; fluctuations in X",
    "chart_id": "p-line-air",
