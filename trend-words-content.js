@@ -818,6 +818,10 @@ window.TREND_WORDS = {
  ],
  "podcast": {
   "src": "audio/t1-tv.mp3",
+  "videos": [
+   ["Podcast video (with the slides)", "https://youtu.be/yK2R_fbPMMs"],
+   ["Review video: Ploy's Data Day (guess the word)", "https://youtu.be/DZ3qwtesvWk"]
+  ],
   "title": "Fifteen C1 words for trend charts",
   "length": "5:58",
   "transcript": [

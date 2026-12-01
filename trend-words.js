@@ -165,6 +165,9 @@
     host.innerHTML = '<div class="card tw-pod"><p class="kicker">Castle Wireless · ' + esc(P.length || '') + '</p><h3>' + esc(P.title || 'Podcast') + '</h3>' +
       '<p class="tiny">Two hosts talk through the fifteen words. Their examples are new charts, not the ones on the cards: listen for the signal before each word.</p>' +
       '<audio controls preload="none" src="' + esc(P.src) + '" id="tw-audio"></audio>' +
+      ((P.videos || []).length ? '<p class="tw-vids">' + P.videos.map(function (v) {
+        return '<a class="btn ghost" href="' + esc(v[1]) + '" target="_blank" rel="noopener">&#9654; ' + esc(v[0]) + '</a>';
+      }).join(' ') + '</p>' : '') +
       '<details class="tw-tr"><summary>Transcript</summary><div class="tw-lines">' + (P.transcript || []).map(function (l) {
         return '<p><button type="button" class="tw-ts" data-t="' + esc(l[0]) + '" title="Play from here">' + esc(l[0]) + '</button> ' + esc(l[1]) + '</p>';
       }).join('') + '</div></details></div>';
