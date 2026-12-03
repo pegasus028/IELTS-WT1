@@ -130,7 +130,6 @@ window.COMPARE_WORDS = {
     "precisely",
     "in exact terms"
    ],
-   "ant_note": "near-opposites (exactness words); in a report use only \"exactly\" and \"precisely\"",
    "highlight": "Tired every day column: Australia (33), Thailand (52) and Korea (71) cells"
   },
   {
@@ -636,12 +635,12 @@ window.COMPARE_WORDS = {
     "The science and drama clubs have 30 and 18 members respectively."
    ],
    "answer": 3,
-   "reason": "Two names, two figures, same order: science → 30, drama → 18. The third option swaps the order; the others do not pair two figures with two names."
+   "reason": "Two names, two figures, same order: science → 30, drama → 18. Option C swaps the order; A and D do not pair two figures with two names."
   },
   {
    "id": "cw-bA03",
    "src": "blooket-A",
-   "stem": "Tips made up 1% of the café's income: a ___ share.",
+   "stem": "Tips made up 1% of a café's income: a ___ share.",
    "options": [
     "negligible",
     "comparable",
@@ -655,7 +654,7 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA04",
    "src": "blooket-A",
-   "stem": "Clubs chosen: art 40, dance 35, chess 6. Chess was the ___ club.",
+   "stem": "Clubs chosen: art 40, dance 35, chess 6. Chess proved the ___ club.",
    "options": [
     "less popular",
     "lowest popular",
@@ -669,7 +668,7 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA08",
    "src": "blooket-A",
-   "stem": "Hockey players ___ 15% of the club's members.",
+   "stem": "Hockey players ___ 15% of the team's members.",
    "options": [
     "accounts",
     "account for",
@@ -683,7 +682,7 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA16",
    "src": "blooket-A",
-   "stem": "Savings made up ___ of Fah's spending, at just 3%.",
+   "stem": "At just 3%, the smallest slice, savings made up ___.",
    "options": [
     "the fewest proportion",
     "a lowest proportion",
@@ -697,7 +696,7 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA18",
    "src": "blooket-A",
-   "stem": "Use 'respectively' when names and figures are in the ___ order.",
+   "stem": "With 'respectively', names and figures must follow the ___ order.",
    "options": [
     "same",
     "reverse",
@@ -711,15 +710,15 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA19",
    "src": "blooket-A",
-   "stem": "Survey: 24% of the girls prefer e-books. That is ___ a quarter.",
+   "stem": "Survey: 27% of the girls prefer e-books. That is ___ a quarter.",
    "options": [
     "well over",
     "exactly",
-    "just under",
-    "just over"
+    "just over",
+    "just under"
    ],
    "answer": 2,
-   "reason": "24% is a little below 25%: just under a quarter.",
+   "reason": "27% is a little above 25%: just over a quarter.",
    "word": "w03"
   },
   {
@@ -739,7 +738,7 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA22",
    "src": "blooket-A",
-   "stem": "Mai has 6 cousins and Pim has 12. Pim has ___ cousins as Mai.",
+   "stem": "Mai owns 6 plants and Pim owns 12. Pim owns ___ plants as Mai.",
    "options": [
     "twice as much",
     "two times more",
@@ -753,12 +752,12 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA25",
    "src": "blooket-A",
-   "stem": "Year 9 had the highest ___ of vegetarians: 18%, against 12% in Year 10.",
+   "stem": "Vegetarians: Y9 18%, Y10 12%, Y11 9%. Year 9's ___ was the highest.",
    "options": [
     "proportion",
     "quantity",
     "number",
-    "amount"
+    "population"
    ],
    "answer": 0,
    "reason": "Percentages show shares, so proportion; number needs counts.",
@@ -781,35 +780,35 @@ window.COMPARE_WORDS = {
   {
    "id": "cw-bA35",
    "src": "blooket-A",
-   "stem": "Pim and Fah walk 3 km and 5 km to school ___.",
+   "stem": "In a report, 'respectively' usually goes ___ the figures.",
    "options": [
-    "both",
-    "respectively",
-    "each",
-    "in total"
+    "instead of",
+    "after",
+    "between",
+    "before"
    ],
    "answer": 1,
-   "reason": "Two names, two figures, same order = respectively.",
+   "reason": "Put respectively at the end, after the figures.",
    "word": "w15"
   },
   {
    "id": "cw-bA37",
    "src": "blooket-A",
-   "stem": "In Mai's class, 32% walk to school: ___ of the class.",
+   "stem": "In Mai's class, 24% walk to school. That is ___.",
    "options": [
-    "roughly a quarter",
-    "exactly a third",
+    "roughly a third",
+    "exactly a quarter",
     "well over half",
-    "roughly a third"
+    "roughly a quarter"
    ],
    "answer": 3,
-   "reason": "32% is close to 33.3% but not equal: roughly a third.",
+   "reason": "24% is close to 25% but not equal: roughly a quarter.",
    "word": "w03"
   },
   {
    "id": "cw-bA39",
    "src": "blooket-A",
-   "stem": "Pie chart: games 64%, books 14%, music 12%, other 10%. Games took ___.",
+   "stem": "Pie chart: games 64%, books 14%, music 12%, other 10%. Games had ___.",
    "options": [
     "the lion's share",
     "a negligible share",
