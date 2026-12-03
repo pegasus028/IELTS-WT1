@@ -250,6 +250,8 @@
     $('#screen-app').classList.remove('hidden');
     paintHeader();
     var want = String(location.hash || '').replace('#', '');
+    /* 3 Dec 2026: #comparewords opens C1 Words on its COMPARE set (#trendwords keeps the saved set) */
+    if (want === 'comparewords' && window.TrendWords) { if (window.TrendWords.setSet) window.TrendWords.setSet('compare'); want = 'trendwords'; }
     show(VIEWS.indexOf(want) >= 0 && want !== 'play' && want !== 'write' && want !== 'bootrun' && want !== 'story' && visibleViews().indexOf(want) >= 0 ? want : 'plan');
     api.startSession(S.p.studentId);
     api.reports(S.p.studentId).then(function (r) { if (r && r.ok && absorbMarks(r.reports)) { P.checkBadges(S.p); paintHeader(); syncSoon(); } });
@@ -298,7 +300,7 @@
     var v = ST && S.p ? ST.visibleViews(S.p, openAssignments()) : VIEWS;
     /* The Orrery opens with the Scriptorium (chapter 2) or the Workshop */
     if (window.Orrery && window.Orrery.mount && v.indexOf('orrery') < 0 && (v.indexOf('writer') >= 0 || v.indexOf('lab') >= 0)) v = v.concat(['orrery']);
-    /* 1 Dec 2026: Trend Words (C1) (trend-words.js) is on the map with the Orrery */
+    /* 1 Dec 2026: C1 Words (trend-words.js; was Trend Words, TREND | COMPARE since 3 Dec 2026) is on the map with the Orrery */
     if (window.TrendWords && v.indexOf('trendwords') < 0 && v.indexOf('orrery') >= 0) v = v.concat(['trendwords']);
     /* WS-C */ if (window.Tickets && v.indexOf('tickets') < 0) v = v.concat(['tickets']); /* the Tickets room is always on the map: codes arrive in class from L1 */ /* /WS-C */
     return v;
@@ -335,7 +337,7 @@
   /* --------------------------------------------------------------- views */
   var VIEWS = ['plan', 'story', 'map', 'play', 'bootcamp', 'bootrun', 'writer', 'write', 'template', 'lab', 'models', 'vids', 'pods', 'faults', 'record', 'settings', 'live'];
   /* WS-C */ VIEWS.push('tickets'); /* the Tickets room (tickets.js): launch quizzes and exit tickets by code */ /* /WS-C */
-  VIEWS.push('trendwords'); /* 1 Dec 2026: Trend Words (C1): 15 word cards with live app charts, Signal → word practice, podcast */
+  VIEWS.push('trendwords'); /* 1 Dec 2026: C1 Words (view id kept): TREND | COMPARE sets of 15 word cards with live app charts, Signal → word practice, podcast */
   VIEWS.push('orrery'); /* 27 Nov 2026: the Orrery (orrery.js): the 13 TREND variables as a program, Band 6/7/8, four guidance levels */
   var NAV_OF = { write: 'writer', play: 'map', bootrun: 'bootcamp', story: 'plan' };
   function show(v) {

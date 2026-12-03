@@ -63,8 +63,13 @@
     var h = '<div class="sect-h"><div><h2>The Orrery</h2><p>A Task 1 report is a program written in everyday English. The Orrery reads the chart, measures its <b>signals</b>, runs the <b>rules</b> and fills the <b>13 variables</b> of your TREND page for the band you aim at. Then it compiles the report. Here you run the program yourself: <b>Ask → Look → Think → Write</b>, one variable at a time.</p></div></div>';
     h += '<div class="card orr-how" aria-label="How the program works"><div class="orr-flow">' +
       ['<b>Input</b><span>task sentence · title · bottom axis · side axis · legend · data</span>', '<b>Signals</b><span>size of each change (against the top value) · steady or not · flat? peak? dip? · crossings · top line · projection</span>', '<b>Rules</b><span>four decision trees: groups · trend words · key feature · figures</span>', '<b>13 variables</b><span>visual · what · years · groups · trends · key feature · four figures</span>', '<b>Output</b><span>four paragraphs at Band 6, 7 or 8</span>'].map(function (x, i) { return '<div class="orr-node n' + i + '">' + x + '</div>'; }).join('<i aria-hidden="true">→</i>') + '</div></div>';
-    /* 1 Dec 2026: the C1 trend words this program chooses between, with their signals */
-    if (global.TrendWords) h += '<div class="card tw-entry"><p><b>Trend Words (C1).</b> Fifteen C1 words for trend charts (surge, plummet, bottom out, overtake…), each with the signal in the chart that calls for it and a real chart from this bank.</p><button type="button" class="btn" id="orr-tw">Trend Words (C1) →</button></div>';
+    /* 1 Dec 2026: the C1 trend words this program chooses between, with their signals;
+       3 Dec 2026: C1 Words holds two sets, TREND and COMPARE */
+    if (global.TrendWords) {
+      var twSets = global.TrendWords.sets ? global.TrendWords.sets() : ['trend'], twCmp = twSets.indexOf('compare') >= 0;
+      h += '<div class="card tw-entry"><p><b>C1 Words.</b> ' + (twCmp ? 'Two sets of fifteen C1 words: <b>TREND</b> for charts over time (surge, plummet, bottom out, overtake…) and <b>COMPARE</b> for bars, pies and tables (account for, the lion\'s share, outnumber, by far, respectively…)' : 'Fifteen C1 words for trend charts (surge, plummet, bottom out, overtake…)') + ', each with the signal in the chart that calls for it and a real chart from this bank.</p>' +
+        '<span class="tw-entry-go"><button type="button" class="btn" id="orr-tw">TREND words →</button>' + (twCmp ? ' <button type="button" class="btn" id="orr-cw">COMPARE words →</button>' : '') + '</span></div>';
+    }
     h += '<div class="card orr-pick"><h3>1 · Choose a chart</h3>';
     Object.keys(TN).forEach(function (t) {
       if (!byType[t]) return;
@@ -81,7 +86,8 @@
     }).join('') + '</div></div><div class="orr-go"><button type="button" class="btn primary" id="orr-start">Run the program →</button></div>';
     EL.innerHTML = '<div class="orr-land">' + h + '</div>';
     $$('.orr-chart', EL).forEach(function (b) { b.addEventListener('click', function () { $$('.orr-chart', EL).forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); pid = b.dataset.pid; }); });
-    var twb = $('#orr-tw', EL); if (twb) twb.addEventListener('click', function () { global.TrendWords.open('p1'); });
+    var twb = $('#orr-tw', EL); if (twb) twb.addEventListener('click', function () { global.TrendWords.open('p1', 'trend'); });
+    var cwb = $('#orr-cw', EL); if (cwb) cwb.addEventListener('click', function () { global.TrendWords.open('p1', 'compare'); });
     $('#orr-start', EL).addEventListener('click', function () {
       band = +($('input[name=orr-band]:checked', EL) || {}).value || 7; lvl = ($('input[name=orr-level]:checked', EL) || {}).value || 'high';
       var oo = saved(); oo.pick = { pid: pid, band: band, level: lvl };

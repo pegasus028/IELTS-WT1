@@ -1,6 +1,6 @@
 /* ===========================================================================
    QUILLMOOR · THE OBSERVATORY — trend-words.css  (1 Dec 2026)
-   Trend Words (C1) room (trend-words.js). Theme tokens from theme.css;
+   C1 Words room (trend-words.js: TREND | COMPARE sets). Theme tokens from theme.css;
    .opt / .pill / .card / .score-ring are the app's own.
    =========================================================================== */
 #view-trendwords .card{margin-bottom:14px;padding:16px 20px}
@@ -42,6 +42,14 @@
 .tw-trap .ok{color:var(--ok);font-weight:600}
 .tw-trap i{font-style:normal;color:var(--ink-3)}
 .tw-go{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0 20px}
+/* 3 Dec 2026: TREND | COMPARE switch and the "Look at" line under a card chart */
+.tw-title{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.tw-title h2{margin:0}
+.tw-switch{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--surface-2)}
+.tw-sw{border:0;background:transparent;font:inherit;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;padding:6px 16px;border-radius:999px;cursor:pointer;color:var(--ink-2)}
+.tw-sw.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.tw-sw:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.tw-hl{margin:8px 0 0;font-size:.92rem;line-height:1.45;padding:6px 10px;border-radius:var(--r-s);background:var(--gold-soft)}
 /* practice */
 .tw-q{max-width:760px}
 .tw-qtop{display:flex;gap:8px;margin-bottom:8px}
@@ -70,6 +78,7 @@
 /* entry button on the Orrery landing */
 .tw-entry{padding:12px 16px;margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .tw-entry p{margin:0;flex:1 1 280px}
+.tw-entry-go{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:860px){
   #view-trendwords .card,.tw-pop .tw-card{padding:12px 12px}
   .tw-grid,.tw-more{grid-template-columns:minmax(0,1fr)}

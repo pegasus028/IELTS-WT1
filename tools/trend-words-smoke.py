@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Smoke test for Trend Words (C1) (trend-words.js), offline/demo mode.
+"""Smoke test for C1 Words (trend-words.js: TREND | COMPARE sets), offline/demo mode.
    python3 tools/trend-words-smoke.py        (Playwright + Chromium; screenshots in tools/shots/,
                                               or in $SHOTS_DIR when set)
 Checks: the tab is on the map with the Orrery; the Orrery landing button opens the room;
 each part shows 5 cards and every card's chart is drawn by Charts.render (15 in all);
 the Signal -> word practice gives feedback with a reason on each item, a score, +30 merits
 once at >= 60 % and none on a second run; the podcast player is preload="none" and the
-transcript opens; no console errors; no sideways overflow at 390 px."""
+transcript opens; no console errors; no sideways overflow at 390 px.
+3 Dec 2026, C1 Words: the tab reads "C1 Words"; the TREND | COMPARE switch shows the COMPARE set
+(5 cards a part, bar / pie / table / mixed charts drawn), its own practice with +30 merits once
+in p.compareWords (p.trendWords untouched), no Podcast tab while its src is '', the set is
+remembered, the Orrery COMPARE button and the #trendwords / #comparewords deep links open it.
+APP_SHOTS=<dir> also saves the three 1280x800 review shots there."""
 import os, http.server, threading, socketserver, functools, glob
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -53,10 +58,10 @@ def part(page, n):
     return drawn
 def run_quiz(page, wrong_first=0, snap=None):
     page.click('.tw-tab[data-tab=quiz]'); page.wait_for_timeout(250)
-    total = page.evaluate("TREND_WORDS.practice.length")
+    total = page.evaluate("TrendWords.data().practice.length")
     for i in range(total):
         stem = page.text_content('#tw-panel .tw-stem')
-        k = page.evaluate("(function(s){var q=TREND_WORDS.practice.filter(function(x){return x.stem===s})[0];return q.answer})(%r)" % stem)
+        k = page.evaluate("(function(s){var q=TrendWords.data().practice.filter(function(x){return x.stem===s})[0];return q.answer})(%r)" % stem)
         pick = (k + 1) % 4 if i < wrong_first else k
         page.click('#tw-panel .opt[data-k="%d"]' % pick); page.wait_for_timeout(60)
         fb = page.text_content('#tw-fb .tw-fb')
@@ -75,8 +80,11 @@ with sync_playwright() as pw:
     page.on('dialog', lambda d: d.accept())
     login(page)
 
-    step('the Trend Words tab is on the map with the Orrery')
+    step('the C1 Words tab is on the map with the Orrery (view id trendwords)')
     page.evaluate("window.PCHost.show('plan')"); page.wait_for_timeout(200)
+    assert page.text_content('.nav button[data-view=trendwords]').strip() == 'C1 Words'
+    assert page.evaluate("TrendWords.set()") == 'trend', 'default set should be TREND'
+
     assert page.evaluate("!document.querySelector('.nav button[data-view=trendwords]').classList.contains('hidden')"), 'tab hidden'
     assert page.evaluate("!document.querySelector('.nav button[data-view=orrery]').classList.contains('hidden')")
 
@@ -85,6 +93,8 @@ with sync_playwright() as pw:
     shot(page, 'tw-0-orrery-entry-1280.png', False)
     page.click('#orr-tw'); page.wait_for_timeout(400)
     assert not page.evaluate("document.querySelector('#view-trendwords').classList.contains('hidden')"), 'room not shown'
+    assert page.evaluate("document.querySelectorAll('.tw-sw').length") == 2, 'no TREND | COMPARE switch'
+    assert page.text_content('.tw-sw.on').strip() == 'TREND'
 
     step('three parts, 5 cards each, every chart drawn live')
     total = 0
@@ -153,10 +163,123 @@ with sync_playwright() as pw:
     assert overflow(ph) <= 0, ('phone quiz', overflow(ph))
     shot(ph, 'tw-10-phone-practice-390.png', False)
     ph.evaluate("window.PCHost.show('plan')"); ph.wait_for_timeout(100)
+    ph.close()
+
+    step('COMPARE: the switch, 3 parts x 5 cards, bar / pie / table / mixed charts drawn')
+    APP = os.environ.get('APP_SHOTS')
+    if APP: os.makedirs(APP, exist_ok=True)
+    def app_shot(pg, name, full=False):
+        if APP: pg.screenshot(path=os.path.join(APP, name), full_page=full)
+    page.set_viewport_size({'width': 1280, 'height': 800})
+    page.evaluate("window.PCHost.show('trendwords')"); page.wait_for_timeout(300)
+    tr_saved = page.evaluate("JSON.stringify(window.PCHost.p.trendWords)")
+    page.click('.tw-sw[data-set=compare]'); page.wait_for_timeout(400)
+    assert page.evaluate("TrendWords.set()") == 'compare'
+    assert page.text_content('.tw-sw.on').strip() == 'COMPARE'
+    assert page.evaluate("document.querySelector('.tw').classList.contains('tw-set-compare')")
+    assert page.evaluate("localStorage.getItem('cc.c1words.set')") == 'compare'
+    assert bool(page.query_selector('.tw-tab[data-tab=pod]')) == page.evaluate("!!COMPARE_WORDS.podcast.src"), 'Podcast tab must follow the src'
+    names = page.evaluate("COMPARE_WORDS.parts.map(function(p){return p.n+' · '+p.name})")
+    tabs = page.evaluate("Array.from(document.querySelectorAll('.tw-tab')).map(function(b){return b.textContent})")
+    assert tabs[:3] == names, (tabs, names)
+    page.evaluate("window.scrollTo(0,0)"); page.wait_for_timeout(100)
+    app_shot(page, 'cw-2-switch-1280x800.png')
+    total, types = 0, set()
+    for n in (1, 2, 3):
+        total += part(page, n)
+        types |= set(page.evaluate("Array.from(document.querySelectorAll('#tw-panel .tw-chart')).map(function(c){return Charts.prompt(c.getAttribute('data-pid')).type})"))
+        assert page.evaluate("Array.from(document.querySelectorAll('#tw-panel .tw-chart')).every(function(c){return Charts.prompt(c.getAttribute('data-pid')).mode==='COMPARE'})")
+        shot(page, 'cw-part%d-1280.png' % n)
+    assert total == 15, total
+    assert {'bar', 'pie', 'table', 'mixed'} <= types, types
+    print('   COMPARE charts drawn:', total, sorted(types))
+    page.click('.tw-tab[data-tab=p1]'); page.wait_for_timeout(400)
+    if page.evaluate("COMPARE_WORDS.words.some(function(w){return w.highlight})"):
+        assert page.evaluate("document.querySelectorAll('#tw-panel .tw-hl').length") >= 1, 'no Look at line'
+    page.evaluate("var t=document.querySelector('#tw-panel .tw-card').getBoundingClientRect().top+scrollY; window.scrollTo(0,t-222)"); page.wait_for_timeout(150)
+    app_shot(page, 'cw-1-compare-part1-cards-1280x800.png')
+
+    step('COMPARE practice: < 60 % no merits, then +30 once, saved in p.compareWords')
+    xp0 = page.evaluate("window.PCHost.p.xp||0")
+    nq = page.evaluate("COMPARE_WORDS.practice.length")
+    run_quiz(page, wrong_first=(nq + 1) // 2)
+    assert page.evaluate("window.PCHost.p.xp||0") == xp0, 'merits under 60 %'
+    page.click('#tw-again'); page.wait_for_timeout(150)
+    for i in range(nq):
+        stem = page.text_content('#tw-panel .tw-stem')
+        k = page.evaluate("(function(s){return TrendWords.data().practice.filter(function(x){return x.stem===s})[0].answer})(%r)" % stem)
+        page.click('#tw-panel .opt[data-k="%d"]' % k); page.wait_for_timeout(80)
+        if i == 1:
+            page.evaluate("var t=document.querySelector('.tw-switch').getBoundingClientRect().top+scrollY; window.scrollTo(0,t-222)"); page.wait_for_timeout(80)
+            app_shot(page, 'cw-3-signal-word-quiz-1280x800.png')
+        page.click('#tw-nextq'); page.wait_for_timeout(60)
+    xp1 = page.evaluate("window.PCHost.p.xp||0")
+    assert xp1 - xp0 == 30, ('compare merit', xp1 - xp0)
+    page.click('#tw-again'); page.wait_for_timeout(150)
+    run_quiz(page)
+    assert page.evaluate("window.PCHost.p.xp||0") == xp1, 'compare merits given twice'
+    cw = page.evaluate("window.PCHost.p.compareWords")
+    assert cw['best'] == 100 and cw['merit'] is True and cw['runs'] == 3, cw
+    assert page.evaluate("JSON.stringify(window.PCHost.p.trendWords)") == tr_saved, 'TREND save changed by COMPARE'
+    shot(page, 'cw-score-1280.png')
+    print('   +30 once in p.compareWords', cw)
+
+    step('COMPARE podcast: tab only with a src, preload none, transcript, file served')
+    if page.evaluate("!!COMPARE_WORDS.podcast.src"):
+        page.click('.tw-tab[data-tab=pod]'); page.wait_for_timeout(250)
+        src = page.evaluate("COMPARE_WORDS.podcast.src")
+        assert page.get_attribute('#tw-audio', 'preload') == 'none'
+        assert page.get_attribute('#tw-audio', 'src') == src
+        page.click('.tw-tr summary'); page.wait_for_timeout(150)
+        assert page.evaluate("document.querySelectorAll('.tw-lines p').length") == page.evaluate("COMPARE_WORDS.podcast.transcript.length")
+        assert page.evaluate("document.querySelectorAll('.tw-vids a').length") == page.evaluate("(COMPARE_WORDS.podcast.links||[]).length"), 'dead link buttons'
+        st = page.evaluate("fetch(%r,{method:'HEAD'}).then(function(r){return r.status})" % src)
+        assert st == 200, st
+        shot(page, 'cw-podcast-1280.png', False)
+        print('   podcast', src, 'transcript lines', page.evaluate("COMPARE_WORDS.podcast.transcript.length"))
+    else:
+        print('   no podcast src yet: no Podcast tab')
+
+    step('switch back to TREND and back again; the set and its tab are remembered')
+    page.click('.tw-tab[data-tab=p2]'); page.wait_for_timeout(200)
+    page.click('.tw-sw[data-set=trend]'); page.wait_for_timeout(300)
+    assert page.evaluate("TrendWords.set()") == 'trend'
+    page.click('.tw-tab[data-tab=p1]'); page.wait_for_timeout(300)
+    assert page.evaluate("document.querySelector('#tw-w01 .tw-word').textContent") == page.evaluate("TREND_WORDS.words[0].word")
+    assert page.query_selector('.tw-tab[data-tab=pod]'), 'TREND lost its Podcast tab'
+    page.click('.tw-sw[data-set=compare]'); page.wait_for_timeout(300)
+    assert page.evaluate("document.querySelector('.tw-tab.on').dataset.tab") == 'p2', 'COMPARE tab not kept'
+    page.evaluate("window.PCHost.show('plan')"); page.wait_for_timeout(100)
+    page.evaluate("window.PCHost.show('trendwords')"); page.wait_for_timeout(300)
+    assert page.evaluate("TrendWords.set()") == 'compare'
+
+    step('phone 390 px: COMPARE parts have no sideways overflow')
+    page.set_viewport_size({'width': 390, 'height': 844}); page.wait_for_timeout(300)
+    for n in (1, 2, 3):
+        part(page, n)
+        assert overflow(page) <= 0, ('phone compare part', n, overflow(page))
+    shot(page, 'cw-phone-part3-390.png')
+    page.set_viewport_size({'width': 1280, 'height': 800}); page.wait_for_timeout(200)
+
+    step('Orrery COMPARE button; #trendwords and #comparewords deep links')
+    page.evaluate("TrendWords.setSet('trend'); window.PCHost.show('orrery')"); page.wait_for_timeout(300)
+    page.click('#orr-cw'); page.wait_for_timeout(400)
+    assert page.evaluate("TrendWords.set()") == 'compare' and page.text_content('.tw-sw.on').strip() == 'COMPARE'
+    page.evaluate("TrendWords.setSet('trend')")
+    for h, want in (('trendwords', 'trend'), ('comparewords', 'compare')):
+        page.evaluate("location.hash=%r" % ('#' + h)); page.reload(); page.wait_for_timeout(1000)
+        if page.evaluate("document.querySelector('#screen-app').classList.contains('hidden')"):
+            page.click('#tab-m41'); page.wait_for_timeout(150)
+            val = page.evaluate("Array.from(document.querySelectorAll('#f-pick option')).filter(o=>o.dataset.name==='Proud')[0].value")
+            page.select_option('#f-pick', val); page.fill('#f-pw', 'test1234'); page.click('#btn-go')
+            page.wait_for_selector('#screen-app:not(.hidden)', timeout=8000); page.wait_for_timeout(500)
+        assert not page.evaluate("document.querySelector('#view-trendwords').classList.contains('hidden')"), ('deep link not opened', h)
+        assert page.evaluate("TrendWords.set()") == want, (h, page.evaluate("TrendWords.set()"))
+    print('   deep links ok')
 
     b.close()
 httpd.shutdown()
 if errors:
     print('console errors:'); [print('  ', e) for e in errors]
     raise SystemExit(1)
-print('trend-words-smoke: ok · 15 charts drawn, 0 console errors · shots in', SHOTS)
+print('trend-words-smoke: ok · TREND 15 + COMPARE 15 charts drawn, switch, saves, deep links, 0 console errors · shots in', SHOTS)
